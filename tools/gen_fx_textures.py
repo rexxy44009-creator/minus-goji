@@ -78,7 +78,7 @@ save("smoke", rgb, a)
 h, w = 128, 256
 st = fbm(h, w, 14, 3, 5, 0.6)                      # many rows, few columns => long streaks along u
 v = (np.arange(h) + 0.5) / h
-prof = np.exp(-((v - 0.5) / 0.16) ** 2) * 0.9 + 0.25 * np.exp(-((v - 0.5) / 0.45) ** 2)
+prof = np.exp(-((v - 0.5) / 0.26) ** 2) * 0.95 + 0.3 * np.exp(-((v - 0.5) / 0.5) ** 2)
 a = np.clip(prof[:, None] * (0.45 + 0.9 * st), 0, 1)
 rgb = np.dstack([np.clip(0.7 + 0.3 * st, 0, 1)] * 3)
 save("plasma", rgb, a)
@@ -103,39 +103,33 @@ a = np.clip((rad - np.hypot(x, y)) * 9, 0, 1)
 g = 0.65 + 0.35 * fbm(64, 64, 4, 4, 3)
 save("chip", np.dstack([g, g, g]), a)
 
-# flame: a crystalline energy flame. v=0 is the tip, v=1 the base (matches Fx.upright). Several jagged spikes fused at the root.
+# flame: crystalline energy flame made of thin, jagged, tapering spikes (like the film's plate energy). v=0 tip .. v=1 base.
 SS = 3
 H, W = 256 * SS, 128 * SS
 im = Image.new("L", (W, H), 0)
 dr = ImageDraw.Draw(im)
-def spike(cx, base_w, height_frac, lean):
-    tip = (cx + lean * W, H * (1 - height_frac))
-    # jagged edges: add notches along each side
-    pts = [(cx - base_w / 2, H)]
-    for k in range(1, 6):
-        f = k / 6.0
-        px = cx - base_w / 2 * (1 - f) + lean * W * f
-        pts.append((px - (8 if k % 2 else -3) * SS * (1 - f), H - (H - tip[1]) * f))
-    pts.append(tip)
-    for k in range(5, 0, -1):
-        f = k / 6.0
-        px = cx + base_w / 2 * (1 - f) + lean * W * f
-        pts.append((px + (8 if k % 2 else -3) * SS * (1 - f), H - (H - tip[1]) * f))
-    pts.append((cx + base_w / 2, H))
-    dr.polygon(pts, fill=255)
-spike(W * 0.50, W * 0.30, 0.98, 0.02)
-spike(W * 0.30, W * 0.22, 0.66, -0.10)
-spike(W * 0.70, W * 0.22, 0.72, 0.10)
-spike(W * 0.16, W * 0.14, 0.38, -0.12)
-spike(W * 0.85, W * 0.14, 0.42, 0.12)
-spike(W * 0.40, W * 0.16, 0.80, -0.04)
-spike(W * 0.60, W * 0.16, 0.86, 0.05)
-im = im.filter(ImageFilter.GaussianBlur(2.0 * SS)).resize((128, 256), Image.LANCZOS)
+def spike(cx, base_w, height_frac, lean, notch=1.0):
+    tipx, tipy = cx + lean * W, H * (1 - height_frac)
+    left, right = [(cx - base_w / 2, H)], [(cx + base_w / 2, H)]
+    for k in range(1, 9):
+        f = k / 9.0
+        wob = (6 if k % 2 else -2) * SS * notch * (1 - f)
+        left.append((cx - base_w / 2 * (1 - f) ** 1.3 + lean * W * f - wob, H - (H - tipy) * f))
+        right.append((cx + base_w / 2 * (1 - f) ** 1.3 + lean * W * f + wob * 0.7, H - (H - tipy) * f))
+    dr.polygon(left + [(tipx, tipy)] + right[::-1], fill=255)
+rs = np.random.default_rng(11)
+spike(W * 0.50, W * 0.13, 1.00, 0.01)
+spike(W * 0.41, W * 0.10, 0.78, -0.06); spike(W * 0.59, W * 0.10, 0.84, 0.07)
+spike(W * 0.31, W * 0.09, 0.58, -0.12); spike(W * 0.69, W * 0.09, 0.62, 0.12)
+spike(W * 0.22, W * 0.07, 0.40, -0.16); spike(W * 0.78, W * 0.07, 0.44, 0.16)
+spike(W * 0.46, W * 0.07, 0.92, -0.03); spike(W * 0.55, W * 0.07, 0.70, 0.04)
+im = im.filter(ImageFilter.GaussianBlur(1.3 * SS)).resize((128, 256), Image.LANCZOS)
 shape = np.asarray(im, dtype=np.float32) / 255.0
 yy = np.linspace(0, 1, 256)[:, None]                                    # 0 tip .. 1 base
-n = fbm(256, 128, 8, 4, 4)
-inner = np.clip(1.0 - yy * 0.9, 0, 1)                                    # hotter toward the tip? keep base hot, tip cooler
-a = np.clip(shape * (0.55 + 0.6 * n) * (0.5 + 0.9 * yy ** 0.6), 0, 1)
+n = fbm(256, 128, 10, 4, 4)
+fade_base = np.clip((1.0 - yy) / 0.14, 0, 1)                             # fade out at the very bottom so it melts into the plate
+core = np.clip(0.45 + 0.9 * yy ** 0.8, 0, 1)                             # hotter toward the plate, cooler wisps at the tips
+a = np.clip(shape * (0.5 + 0.7 * n) * core * fade_base, 0, 1)
 rgb = np.dstack([np.clip(0.7 + 0.3 * n, 0, 1)] * 3)
 save("flame", rgb, a)
 print("fx textures written to", OUT, sorted(os.listdir(OUT)))

@@ -54,8 +54,8 @@ public final class GodzillaTuning {
     public static final int BREATH_COOLDOWN = 400;
     public static final int BREATH_COOLDOWN_ENRAGED = 220; // below 50% health
     public static final int ROAR_TICKS = 60;
-    public static final int CHARGE_TICKS = 80;           // dorsal plates push out tail -> head
-    public static final int INHALE_TICKS = 30;           // plates snap back, head rears, chest swells, air rushes in
+    public static final int CHARGE_TICKS = 200;          // 10 s: dorsal plates push out tail -> head, slowly
+    public static final int INHALE_TICKS = 50;           // 2.5 s: plates snap back, head rears, chest swells, air rushes in
     public static final int FIRE_TICKS = 100;            // locked in place
     public static final int VENT_TICKS = 40;
     public static final int PLATE_COUNT = 14;            // must equal PlateProfile.FORWARD.length (generated with the model)

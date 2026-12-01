@@ -113,6 +113,10 @@ public class GodzillaAtomicBreathGoal extends Goal {
         float progress = (float) stageTick / GodzillaTuning.CHARGE_TICKS;
         int n = GodzillaTuning.PLATE_COUNT;
 
+        if (stageTick % 36 == 1) {           // a rising hum that builds through the whole charge
+            g.playSound(ModSounds.CHARGE.get(), 12.0F, 0.55F + 0.75F * progress);
+        }
+
         while (litSoFar < n && stageTick >= GodzillaEntity.plateStartTick(litSoFar)) {   // a plate starts sliding out: chime, pitch climbing
             g.playSound(ModSounds.PLATE.get(), 6.0F, 0.5F + progress);
             litSoFar++;

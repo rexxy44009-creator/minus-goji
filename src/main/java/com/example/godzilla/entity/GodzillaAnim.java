@@ -185,20 +185,20 @@ public final class GodzillaAnim {
 
     private static void charge(float[] p, float ta, float time) {
         idle(p, time, 0.3F);
-        float lean = key(ta, 0.0F, 0.0F, 3.0F, 1.0F, 4.0F, 1.0F);
+        float lean = key(ta, 0.0F, 0.0F, 7.5F, 1.0F, 10.0F, 1.0F);
         rot(p, TORSO, 9.0F * lean, 0.0F, 0.0F);
         rot(p, NECK, 6.0F * lean, 0.0F, 0.0F);
         rot(p, HEAD, 14.0F * lean, 0.0F, 0.0F);
-        rot(p, JAW, -26.0F * key(ta, 2.5F, 0.0F, 3.5F, 1.0F, 4.0F, 1.0F), 0.0F, 0.0F);
+        rot(p, JAW, -26.0F * key(ta, 6.0F, 0.0F, 9.0F, 1.0F, 10.0F, 1.0F), 0.0F, 0.0F);
         rot(p, ARM_L_UP, 12.0F * lean, 0.0F, 10.0F * lean); rot(p, ARM_R_UP, 12.0F * lean, 0.0F, -10.0F * lean);
-        float tremble = (0.3F + 0.9F * Math.min(1.0F, ta / 4.0F)) * (float) Math.sin(time * 62.0F);
+        float tremble = (0.15F + 1.0F * Math.min(1.0F, ta / 10.0F) * Math.min(1.0F, ta / 10.0F)) * (float) Math.sin(time * 62.0F);
         rot(p, PELVIS, 0.0F, 0.0F, 0.8F * tremble);
         rot(p, TORSO, 0.0F, 0.0F, 0.6F * tremble);
         braceLegs(p, lean);
     }
 
     private static void inhale(float[] p, float ta, float time) {
-        float k = key(ta, 0.0F, 0.0F, 1.2F, 1.0F, 1.5F, 1.0F);
+        float k = key(ta, 0.0F, 0.0F, 2.1F, 1.0F, 2.5F, 1.0F);
         rot(p, TORSO, 9.0F + 12.0F * k, 0.0F, 0.0F);
         rot(p, NECK, 6.0F + 4.0F * k, 0.0F, 0.0F);
         rot(p, HEAD, 14.0F + 18.0F * k, 0.0F, 0.0F);

@@ -35,7 +35,7 @@ public final class GodzillaClientHooks {
         switch (g.getAction()) {
             case GodzillaEntity.ACT_ROAR -> CameraShake.add(0.05F * falloff(g, 130.0F), 0.5F);
             case GodzillaEntity.ACT_INHALE -> CameraShake.add(0.05F * falloff(g, 120.0F), 0.45F);
-            case GodzillaEntity.ACT_CHARGE -> CameraShake.add(0.03F * falloff(g, 100.0F) * ((float) g.getActionTicks() / 80.0F), 0.4F);
+            case GodzillaEntity.ACT_CHARGE -> CameraShake.add(0.03F * falloff(g, 100.0F) * ((float) g.getActionTicks() / com.example.godzilla.GodzillaTuning.CHARGE_TICKS), 0.4F);
             case GodzillaEntity.ACT_FIRE -> CameraShake.add(0.08F * falloff(g, 160.0F), 0.7F);
             case GodzillaEntity.ACT_DEATH -> CameraShake.add(0.05F * falloff(g, 120.0F), 0.5F);
             default -> { }

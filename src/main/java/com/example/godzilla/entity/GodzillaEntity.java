@@ -8,6 +8,8 @@ import com.example.godzilla.ai.GodzillaRampageMoveGoal;
 import com.example.godzilla.client.GodzillaClientHooks;
 import com.example.godzilla.registry.ModSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -46,10 +48,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Godzilla Minus One boss mob.
@@ -57,7 +55,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Server owns all behaviour; the client only receives DATA_ACTION (which animation / which plates glow)
  * and the beam yaw/pitch/length (so the client can render the beam). Everything else is server-side.
  */
-public class GodzillaEntity extends Monster implements GeoEntity {
+public class GodzillaEntity extends Monster {
 
     // ------------------------------------------------------------------ action state (synced)
     public static final int ACT_IDLE = 0;
@@ -90,7 +88,6 @@ public class GodzillaEntity extends Monster implements GeoEntity {
 
     /** Client-side procedural animation state (bone pose blending). Unused on the server. */
     public final GodzillaAnim.State animState = new GodzillaAnim.State();
-    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bossEvent =
             new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
 
@@ -104,17 +101,6 @@ public class GodzillaEntity extends Monster implements GeoEntity {
         this.xpReward = GodzillaTuning.XP_REWARD;
         this.moveControl = new GodzillaMoveControl(this);
         this.setPersistenceRequired();
-    }
-
-    // ------------------------------------------------------------------ geckolib
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // Register animation controllers here if needed
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return this.geoCache;
     }
 
     // ------------------------------------------------------------------ attributes / data / goals
@@ -226,8 +212,8 @@ public class GodzillaEntity extends Monster implements GeoEntity {
         int n = GodzillaTuning.PLATE_COUNT;
         return (int) (index / (float) (n - 1) * GodzillaTuning.CHARGE_TICKS * 0.62F);
     }
-    public static final int PLATE_PUSH_TICKS = 14;      // how long one plate takes to slide out
-    public static final int PLATE_RETRACT_TICKS = 9;    // ...and to snap back in
+    public static final int PLATE_PUSH_TICKS = 34;      // how long one plate takes to slide out (slow and heavy)
+    public static final int PLATE_RETRACT_TICKS = 12;    // ...and to snap back in
 
     /**
      * How far dorsal plate i is pushed out right now, 0 (resting) .. 1 (fully out).
