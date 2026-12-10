@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="gojidraw_mz"
+version="0.1.0"
+displayName="Godzilla -0.0 (Forge port)"
+description='''
+Forge 1.20.1 port of the Godzilla -0.0 Bedrock add-on.
+'''
+
+[[dependencies.gojidraw_mz]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.gojidraw_mz]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.gojidraw_mz]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.4.9,)"
+    ordering="AFTER"
+    side="BOTH"
