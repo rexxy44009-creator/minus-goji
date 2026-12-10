@@ -1,0 +1,343 @@
+{
+  "entity.gojidraw_minus_zero.dorsal_charge": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/dorsal_charge_1",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/dorsal_charge_2",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/dorsal_charge_3",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/dorsal_charge_4",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.hurt": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/hurt1",
+        "volume": 0.4,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/hurt2",
+        "volume": 0.4,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/hurt3",
+        "volume": 0.4,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/hurt4",
+        "volume": 0.2,
+        "attenuation_distance": 300
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.pass_out": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/pass_out",
+        "volume": 1.2,
+        "attenuation_distance": 300
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.awaken": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/awaken",
+        "volume": 1.2,
+        "attenuation_distance": 300
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.bite": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/bite1",
+        "volume": 1.2,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/bite2",
+        "volume": 1.2,
+        "attenuation_distance": 300
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.ambient": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/idle1",
+        "volume": 1.1,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/idle2",
+        "volume": 1.1,
+        "attenuation_distance": 300
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/idle3",
+        "volume": 1.1,
+        "attenuation_distance": 300
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.spawn_theme": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/spawn_theme1",
+        "volume": 0.8,
+        "attenuation_distance": 500,
+        "stream": true
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/spawn_theme2",
+        "volume": 0.8,
+        "attenuation_distance": 500,
+        "stream": true
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/godzilla_suite",
+        "volume": 0.8,
+        "attenuation_distance": 500,
+        "stream": true
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.nuke_theme": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/possession",
+        "volume": 2.5,
+        "attenuation_distance": 500,
+        "stream": true
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.tail_swipe": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/tail_swipe",
+        "volume": 1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.air_raid_siren": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/air_raid_siren",
+        "volume": 1,
+        "attenuation_distance": 500,
+        "stream": true
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.swimming": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/swimming",
+        "volume": 0.6,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.random_ghidorah": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/ghidorah/random_ghidorah1",
+        "volume": 0.7,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/ghidorah/random_ghidorah2",
+        "volume": 0.7,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/ghidorah/random_ghidorah3",
+        "volume": 0.7,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.spawning": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/spawning",
+        "volume": 2,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.attack": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/attack1",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/attack2",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.black_rain": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/black_rain",
+        "volume": 1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.stomp": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/stomp1",
+        "volume": 1.1,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/stomp2",
+        "volume": 1.1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.powering_up": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/powering_up",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.step": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/step_1",
+        "volume": 1,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/step_2",
+        "volume": 1,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/step_3",
+        "volume": 1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.charging_up": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/charging_up",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.roar1": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/roar1",
+        "volume": 2,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.roar2": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/roar2",
+        "volume": 1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.roar3": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/roar3",
+        "volume": 1,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.dorsal_in": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/dorsal_in",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.atomic_breath": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/atomic_breath",
+        "volume": 1.3,
+        "attenuation_distance": 500
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.nuke_explosion": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/nuke_explosion_1",
+        "volume": 3.5,
+        "attenuation_distance": 500,
+        "stream": true
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/nuke_explosion_2",
+        "volume": 3.5,
+        "attenuation_distance": 500,
+        "stream": true
+      }
+    ]
+  },
+  "entity.gojidraw_minus_zero.regeneration": {
+    "sounds": [
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/regeneration",
+        "volume": 0.9,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/regeneration2",
+        "volume": 0.9,
+        "attenuation_distance": 500
+      },
+      {
+        "name": "gojidraw_mz:gojidraw_minus_zero/mob/goji/regeneration3",
+        "volume": 0.9,
+        "attenuation_distance": 500
+      }
+    ]
+  }
+}
